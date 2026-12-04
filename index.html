@@ -1,149 +1,226 @@
 
-<!DOCTYPE html>
-<html lang="es">
+// ========================================
+// TRAINIGROOS - JAVASCRIPT PRINCIPAL
+// VERSION 2.0 - CONTENIDO DINAMICO
+// ========================================
 
-<head>
+document.addEventListener("DOMContentLoaded", async function () {
 
-    <meta charset="UTF-8">
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const sections = document.querySelectorAll("main section");
 
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    // ========================================
+    // NAVEGACION
+    // ========================================
 
-    <title>TRAINIGROOS | Entrenamiento personalizado</title>
+    function actualizarNavegacion() {
 
-    <meta name="description"
-        content="TRAINIGROOS. Entrenamiento personalizado y acompañamiento profesional.">
+        let seccionActual = "inicio";
 
-    <link rel="stylesheet" href="style.css">
+        const header = document.querySelector("header");
 
-</head>
+        const offset = header
+            ? header.offsetHeight + 40
+            : 120;
 
-<body>
+        sections.forEach(function (section) {
 
-    <!-- MENÚ DE NAVEGACIÓN -->
+            if (window.scrollY >= section.offsetTop - offset) {
+                seccionActual = section.id;
+            }
 
-    <header>
+        });
 
-        <nav class="navbar">
+        if (
+            sections.length &&
+            window.scrollY + window.innerHeight >=
+            document.documentElement.scrollHeight - 5
+        ) {
 
-            <a href="#inicio" class="logo">
+            seccionActual = sections[sections.length - 1].id;
 
-                <img src="assets/logo.webp"
-                    alt="TRAINIGROOS">
+        }
 
-            </a>
+        navLinks.forEach(function (link) {
 
-            <ul class="nav-links">
+            const activo =
+                link.getAttribute("href") === "#" + seccionActual;
 
-                <li><a href="#inicio">Inicio</a></li>
+            link.classList.toggle("active", activo);
 
-                <li><a href="#testimonios">Testimonios</a></li>
+            link.style.color = activo ? "#00B5DC" : "";
 
-                <li><a href="#servicios">Servicios</a></li>
+            if (activo) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
 
-                <li><a href="#pagos">Pagos</a></li>
+        });
 
-            </ul>
+    }
 
-        </nav>
+    window.addEventListener(
+        "scroll",
+        actualizarNavegacion,
+        { passive: true }
+    );
 
-    </header>
+    actualizarNavegacion();
 
-    <main>
+    // ========================================
+    // ACTUALIZAR PIE DE PAGINA
+    // ========================================
 
-        <!-- INICIO -->
+    function actualizarMarca(nombre) {
 
-        <section id="inicio" class="hero">
+        const marca = nombre || "TRAINIGROOS";
 
-            <div class="hero-content">
+        document.getElementById("footer-marca")
+            .textContent = marca;
 
-                <h1>ENTRENA CON PROPÓSITO.</h1>
+        document.getElementById("copyright")
+            .textContent =
+                "© " + new Date().getFullYear() +
+                " " + marca +
+                ". Todos los derechos reservados.";
 
-                <p>
-                    Entrenamiento personalizado y acompañamiento
-                    profesional adaptado a tus objetivos.
-                </p>
+        document.title =
+            marca + " | Entrenamiento personalizado";
 
-                <a href="#servicios" class="btn-primary">
+        document.querySelector(".logo img").alt = marca;
 
-                    CONOCE NUESTROS SERVICIOS
+    }
 
-                </a>
+    actualizarMarca("TRAINIGROOS");
 
-            </div>
+    // ========================================
+    // CARGAR INFORMACION DESDE SUPABASE
+    // ========================================
 
-        </section>
+    async function cargarInicio() {
 
-        <!-- TESTIMONIOS -->
+        if (typeof supabaseClient === "undefined") {
 
-        <section id="testimonios">
+            console.error("Supabase no está disponible.");
 
-            <h2>TESTIMONIOS</h2>
+            return;
 
-            <p>
-                Próximamente, experiencias de nuestros clientes.
-            </p>
+        }
 
-            <div class="testimonios-container"></div>
+        try {
 
-        </section>
+            const { data, error } = await supabaseClient
+                .from("configuracion")
+                .select(
+                    "nombre_marca, eslogan, descripcion, texto_boton, portada_url"
+                )
+                .eq("id", 1)
+                .single();
 
-        <!-- SERVICIOS -->
+            if (error) throw error;
 
-        <section id="servicios">
+            if (!data) return;
 
-            <h2>NUESTROS SERVICIOS</h2>
+            // NOMBRE DE LA MARCA
 
-            <p>
-                Conoce nuestras modalidades de entrenamiento.
-            </p>
+            actualizarMarca(data.nombre_marca);
 
-            <div class="servicios-container"></div>
+            // TITULO PRINCIPAL
 
-        </section>
+            if (data.eslogan) {
 
-        <!-- PAGOS -->
+                document.getElementById("hero-titulo")
+                    .textContent = data.eslogan;
 
-        <section id="pagos">
+            }
 
-            <h2>PAGOS</h2>
+            // DESCRIPCION
 
-            <p>
-                Próximamente podrás contratar nuestros servicios en línea.
-            </p>
+            if (data.descripcion) {
 
-            <div class="pagos-container"></div>
+                document.getElementById("hero-descripcion")
+                    .textContent = data.descripcion;
 
-        </section>
+                document.querySelector(
+                    'meta[name="description"]'
+                ).content = data.descripcion;
 
-    </main>
+            }
 
-    <!-- PIE DE PÁGINA -->
+            // BOTON PRINCIPAL
 
-    <footer>
+            if (data.texto_boton) {
 
-        <h3>TRAINIGROOS</h3>
+                document.getElementById("hero-boton")
+                    .textContent = data.texto_boton;
 
-        <p>Entrenamiento personalizado.</p>
+            }
 
-        <p>
-            &copy; 2026 TRAINIGROOS. Todos los derechos reservados.
-        </p>
+            // IMAGEN DE PORTADA
 
-        <!-- ACCESO AL ADMINISTRADOR -->
+            const imagen =
+                document.getElementById("hero-imagen");
 
-        <a href="admin.html" class="admin-link">
+            const portada =
+                document.getElementById("inicio");
 
-            Administrador
+            if (data.portada_url) {
 
-        </a>
+                const url = new URL(
+                    data.portada_url,
+                    window.location.origin
+                );
 
-    </footer>
+                if (url.protocol !== "https:") {
+                    throw new Error("URL de imagen no válida.");
+                }
 
-    <!-- JAVASCRIPT -->
+                imagen.onload = function () {
 
-    <script src="script.js"></script>
+                    imagen.hidden = false;
 
-</body>
+                    portada.classList.add("con-imagen");
 
-</html>
+                };
+
+                imagen.onerror = function () {
+
+                    imagen.hidden = true;
+
+                    portada.classList.remove("con-imagen");
+
+                    console.error(
+                        "No se pudo cargar la imagen de portada."
+                    );
+
+                };
+
+                imagen.src = url.href;
+
+            } else {
+
+                imagen.hidden = true;
+
+                portada.classList.remove("con-imagen");
+
+            }
+
+            console.log(
+                "Contenido de Inicio actualizado desde Supabase."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Error al cargar Inicio:",
+                error.message
+            );
+
+        }
+
+    }
+
+    await cargarInicio();
+
+});
