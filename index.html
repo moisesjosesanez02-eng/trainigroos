@@ -3,7 +3,6 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -15,42 +14,40 @@
         content="Entrenamiento personalizado y acompañamiento profesional.">
 
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
     <header>
-
         <nav class="navbar">
 
             <a href="#inicio" class="logo">
-
                 <img src="assets/logo.webp"
                     alt="TRAINIGROOS">
-
             </a>
 
             <ul class="nav-links">
-
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#testimonios">Testimonios</a></li>
                 <li><a href="#servicios">Servicios</a></li>
                 <li><a href="#pagos">Pagos</a></li>
-
+                <li><a href="#contacto">Contacto</a></li>
             </ul>
 
         </nav>
-
     </header>
 
     <main>
 
-        <!-- INICIO -->
+        <!-- PORTADA PRINCIPAL -->
 
         <section id="inicio" class="hero">
 
             <div class="hero-content">
+
+                <span class="hero-etiqueta">
+                    ENTRENAMIENTO PERSONALIZADO
+                </span>
 
                 <h1 id="hero-titulo">
                     ENTRENA CON PROPÓSITO.
@@ -61,13 +58,35 @@
                     profesional adaptado a tus objetivos.
                 </p>
 
-                <a href="#servicios"
-                    id="hero-boton"
-                    class="btn-primary">
+                <div class="hero-botones">
 
-                    CONOCE NUESTROS SERVICIOS
+                    <a href="#servicios"
+                        id="hero-boton"
+                        class="btn-primary">
+                        CONOCE NUESTROS SERVICIOS
+                    </a>
 
-                </a>
+                    <a href="#contacto"
+                        id="hero-contacto"
+                        class="btn-contacto">
+                        CONTÁCTANOS
+                    </a>
+
+                </div>
+
+                <div id="hero-social"
+                    class="social-container"
+                    hidden>
+
+                    <span class="social-label">
+                        SÍGUENOS
+                    </span>
+
+                    <div id="hero-redes"
+                        class="social-links">
+                    </div>
+
+                </div>
 
             </div>
 
@@ -79,6 +98,20 @@
                     hidden>
 
             </div>
+
+        </section>
+
+        <!-- PRESENTACION DEL ENTRENADOR -->
+
+        <section id="entrenador" hidden>
+
+            <span class="hero-etiqueta">
+                CONOCE A TU ENTRENADOR
+            </span>
+
+            <h2 id="entrenador-nombre"></h2>
+
+            <p id="entrenador-biografia"></p>
 
         </section>
 
@@ -124,6 +157,32 @@
 
         </section>
 
+        <!-- CONTACTO Y REDES SOCIALES -->
+
+        <section id="contacto">
+
+            <span class="hero-etiqueta">
+                ESTAMOS PARA ACOMPAÑARTE
+            </span>
+
+            <h2>HABLEMOS DE TUS OBJETIVOS</h2>
+
+            <p>
+                Contáctanos para conocer nuestros servicios
+                y modalidades de entrenamiento.
+            </p>
+
+            <div id="contacto-redes"
+                class="contacto-redes">
+            </div>
+
+            <p id="contacto-vacio">
+                Próximamente estarán disponibles nuestros
+                canales de contacto.
+            </p>
+
+        </section>
+
     </main>
 
     <!-- PIE DE PAGINA -->
@@ -134,6 +193,10 @@
 
         <p>Entrenamiento personalizado.</p>
 
+        <div id="footer-redes"
+            class="social-links footer-redes">
+        </div>
+
         <p id="copyright">
             &copy; 2026 TRAINIGROOS. Todos los derechos reservados.
         </p>
@@ -143,6 +206,17 @@
         </a>
 
     </footer>
+
+    <!-- BOTON FLOTANTE DE WHATSAPP -->
+
+    <a id="whatsapp-flotante"
+        class="whatsapp-flotante"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        title="Escríbenos por WhatsApp"
+        hidden>
+    </a>
 
     <!-- CONEXION CON SUPABASE -->
 
