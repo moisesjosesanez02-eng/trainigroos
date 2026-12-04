@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>TRAINIGROOS | Recuperar contraseña</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+
+<body>
+
+    <section class="login-screen">
+
+        <div class="login-card">
+
+            <img src="assets/logo.webp"
+                alt="TRAINIGROOS"
+                class="login-logo">
+
+            <h1 id="titulo">Recuperar contraseña</h1>
+
+            <p id="descripcion">
+                Recupera el acceso a tu panel administrativo.
+            </p>
+
+            <!-- SOLICITAR CORREO -->
+
+            <form id="form-recuperar">
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input type="email"
+                    id="correo"
+                    autocomplete="email"
+                    placeholder="Tu correo electrónico"
+                    required>
+
+                <button type="submit"
+                    class="btn-primary"
+                    id="enviar"
+                    disabled>
+
+                    Enviar enlace de recuperación
+
+                </button>
+
+            </form>
+
+            <!-- ESTABLECER CONTRASEÑA -->
+
+            <form id="form-nueva" hidden>
+
+                <label for="nueva-password">
+                    Nueva contraseña
+                </label>
+
+                <input type="password"
+                    id="nueva-password"
+                    autocomplete="new-password"
+                    minlength="12"
+                    placeholder="Mínimo 12 caracteres"
+                    required>
+
+                <label for="confirmar-password">
+                    Confirmar contraseña
+                </label>
+
+                <input type="password"
+                    id="confirmar-password"
+                    autocomplete="new-password"
+                    minlength="12"
+                    required>
+
+                <button type="submit"
+                    class="btn-primary"
+                    id="guardar">
+
+                    Guardar nueva contraseña
+
+                </button>
+
+            </form>
+
+            <p id="login-message" role="status"></p>
+
+            <a href="admin.html" class="back-link">
+                Volver al inicio de sesión
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase.js"></script>
+
+    <script>
+
+        const formRecuperar =
+            document.getElementById("form-recuperar");
+
+        const formNueva =
+            document.getElementById("form-nueva");
+
+        const mensaje =
+            document.getElementById("login-message");
+
+        const enviar =
+            document.getElementById("enviar");
+
+        const guardar =
+            document.getElementById("guardar");
+
+        let recuperacionAutorizada = false;
+
+        function mostrarMensaje(texto, error = false) {
+
+            mensaje.textContent = texto;
+
+            mensaje.className = error
+                ? "message-error"
+                : "message-success";
+
+        }
+
+        if (typeof supabaseClient === "undefined") {
+
+            mostrarMensaje(
+                "No fue posible conectar con Supabase.",
+                true
+            );
+
+        } else {
+
+            supabaseClient.auth.onAuthStateChange(
+                (event, session) => {
+
+                    if (
+                        event === "PASSWORD_RECOVERY"
+                        && session
+                    ) {
+
+                        recuperacionAutorizada = true;
+
+                        formRecuperar.hidden = true;
+                        formNueva.hidden = false;
+
+                        document.getElementById(
+                            "titulo"
+                        ).textContent =
+                            "Nueva contraseña";
+
+                        document.getElementById(
+                            "descripcion"
+                        ).textContent =
+                            "Establece una contraseña segura.";
+
+                        mostrarMensaje("");
+
+                    }
+
+                    if (event === "SIGNED_OUT") {
+
+                        recuperacionAutorizada = false;
+                        formNueva.hidden = true;
+                        formRecuperar.hidden = false;
+
+                    }
+
+                }
+            );
+
+            enviar.disabled = false;
+
+            // SOLICITAR RECUPERACION
+
+            formRecuperar.addEventListener(
+                "submit", async (event) => {
+
+                    event.preventDefault();
+
+                    enviar.disabled = true;
+
+                    try {
+
+                        const correo =
+                            document.getElementById(
+                                "correo"
+                            ).value.trim();
+
+                        const { error } =
+                            await supabaseClient.auth
+                            .resetPasswordForEmail(
+                                correo,
+                                {
+                                    redirectTo:
+                                    "https://trainigroos.vercel.app/recuperar.html"
+                                }
+                            );
+
+                        if (error) throw error;
+
+                        mostrarMensaje(
+                            "Si existe una cuenta habilitada, recibirás un enlace de recuperación."
+                        );
+
+                    } catch (error) {
+
+                        mostrarMensaje(
+                            "No se pudo enviar el correo. Intenta nuevamente o consulta al administrador.",
+                            true
+                        );
+
+                    } finally {
+
+                        enviar.disabled = false;
+
+                    }
+
+                }
+            );
+
+            // GUARDAR CONTRASEÑA NUEVA
+
+            formNueva.addEventListener(
+                "submit", async (event) => {
+
+                    event.preventDefault();
+
+                    if (!recuperacionAutorizada) {
+
+                        mostrarMensaje(
+                            "Solicita un enlace de recuperación válido.",
+                            true
+                        );
+
+                        return;
+
+                    }
+
+                    const password =
+                        document.getElementById(
+                            "nueva-password"
+                        ).value;
+
+                    const confirmar =
+                        document.getElementById(
+                            "confirmar-password"
+                        ).value;
+
+                    if (password.length < 12) {
+
+                        mostrarMensaje(
+                            "Utiliza al menos 12 caracteres.",
+                            true
+                        );
+
+                        return;
+
+                    }
+
+                    if (password !== confirmar) {
+
+                        mostrarMensaje(
+                            "Las contraseñas no coinciden.",
+                            true
+                        );
+
+                        return;
+
+                    }
+
+                    guardar.disabled = true;
+
+                    try {
+
+                        const { error } =
+                            await supabaseClient.auth
+                            .updateUser({
+                                password: password
+                            });
+
+                        if (error) throw error;
+
+                        recuperacionAutorizada = false;
+
+                        formNueva.reset();
+                        formNueva.hidden = true;
+
+                        const salida =
+                            await supabaseClient.auth
+                            .signOut({ scope: "global" });
+
+                        if (salida.error) {
+
+                            mostrarMensaje(
+                                "Contraseña actualizada. Cierra la sesión antes de continuar.",
+                                true
+                            );
+
+                            return;
+
+                        }
+
+                        formRecuperar.hidden = true;
+
+                        mostrarMensaje(
+                            "Contraseña actualizada correctamente. Ya puedes volver al inicio de sesión."
+                        );
+
+                    } catch (error) {
+
+                        mostrarMensaje(
+                            "No se pudo actualizar la contraseña. Solicita un nuevo enlace.",
+                            true
+                        );
+
+                    } finally {
+
+                        guardar.disabled = false;
+
+                    }
+
+                }
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
