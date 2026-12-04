@@ -1,22 +1,21 @@
 
 // ========================================
 // TRAINIGROOS - CONEXION CON SUPABASE
+// VERSION 1.2
 // ========================================
 
 const SUPABASE_URL =
     "https://byhagjgzcrngckrlwzur.supabase.co";
 
 const SUPABASE_KEY =
-    "PEGA_AQUI_LA_CLAVE_PUBLICA_COMPLETA";
+    "PEGA_AQUI_LA_NUEVA_CLAVE";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
-// ========================================
 // VERIFICAR CONEXION
-// ========================================
 
 async function verificarConexion() {
 
