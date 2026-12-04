@@ -238,6 +238,24 @@ footer p {
 }
 
 /* ========================================
+   ACCESO AL PANEL ADMINISTRATIVO
+======================================== */
+
+.admin-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #777777;
+    transition: color 0.3s ease;
+}
+
+.admin-link:hover {
+    color: var(--cian);
+    text-decoration: underline;
+}
+
+/* ========================================
    ANIMACIONES
 ======================================== */
 
