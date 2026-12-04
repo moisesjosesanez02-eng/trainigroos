@@ -1,0 +1,317 @@
+
+/* ========================================
+   TRAINIGROOS - ESTILOS GENERALES
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --negro: #080808;
+    --gris-oscuro: #151515;
+    --gris: #222222;
+    --cian: #00B5DC;
+    --azul: #007FA3;
+    --blanco: #F5F5F5;
+    --texto-secundario: #BDBDBD;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   MENÚ DE NAVEGACIÓN
+======================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8, 8, 8, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #252525;
+}
+
+.navbar {
+    max-width: 1440px;
+    margin: auto;
+    min-height: 85px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo img {
+    width: 230px;
+    max-width: 100%;
+    display: block;
+    background: #F5F5F5;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--cian);
+}
+
+/* ========================================
+   PORTADA PRINCIPAL
+======================================== */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+    background:
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(0, 181, 220, 0.18),
+            transparent 60%
+        ),
+        linear-gradient(135deg, #080808, #151515);
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: aparecer 0.8s ease-out;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 110px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 600px;
+    color: var(--texto-secundario);
+    margin-bottom: 35px;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.btn-primary {
+    display: inline-block;
+    padding: 17px 30px;
+    background: var(--cian);
+    color: var(--negro);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--blanco);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 181, 220, 0.2);
+}
+
+/* ========================================
+   SECCIONES GENERALES
+======================================== */
+
+main section:not(.hero) {
+    padding: 100px 8%;
+    min-height: 350px;
+    text-align: center;
+}
+
+main section h2 {
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 20px;
+}
+
+main section h2::after {
+    content: '';
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: var(--cian);
+    margin: 18px auto;
+}
+
+main section:not(.hero) p {
+    color: var(--texto-secundario);
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+/* TESTIMONIOS */
+
+#testimonios {
+    background: var(--gris-oscuro);
+}
+
+/* SERVICIOS */
+
+#servicios {
+    background: var(--negro);
+}
+
+/* PAGOS */
+
+#pagos {
+    background: var(--gris-oscuro);
+}
+
+/* CONTENEDORES DE TARJETAS */
+
+.testimonios-container,
+.servicios-container,
+.pagos-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(250px, 1fr)
+    );
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
+
+footer {
+    text-align: center;
+    padding: 55px 20px;
+    background: #050505;
+    border-top: 1px solid var(--gris);
+}
+
+footer h3 {
+    color: var(--cian);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    color: var(--texto-secundario);
+    margin-bottom: 10px;
+}
+
+/* ========================================
+   ANIMACIONES
+======================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ========================================
+   DISEÑO PARA CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+
+    html {
+        scroll-padding-top: 160px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .logo img {
+        width: 200px;
+    }
+
+    .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 80px 6%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    main section:not(.hero) {
+        padding: 70px 6%;
+    }
+
+    .testimonios-container,
+    .servicios-container,
+    .pagos-container {
+        grid-template-columns: 1fr;
+    }
+}
