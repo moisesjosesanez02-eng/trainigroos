@@ -1,6 +1,7 @@
 
 /* ========================================
    TRAINIGROOS - ESTILOS GENERALES
+   VERSION 2.0 - PORTADA DINAMICA
 ======================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap');
@@ -15,12 +16,18 @@
     --texto-secundario: #BDBDBD;
 }
 
-/* CONFIGURACIÓN GENERAL */
+/* ========================================
+   CONFIGURACION GENERAL
+======================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 html {
@@ -47,7 +54,7 @@ h1, h2, h3 {
 }
 
 /* ========================================
-   MENÚ DE NAVEGACIÓN
+   MENU DE NAVEGACION
 ======================================== */
 
 header {
@@ -92,7 +99,8 @@ header {
     transition: color 0.3s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--cian);
 }
 
@@ -105,6 +113,10 @@ header {
     display: flex;
     align-items: center;
     padding: 100px 8%;
+    position: relative;
+    overflow: hidden;
+    gap: 40px;
+
     background:
         radial-gradient(
             ellipse at 85% 50%,
@@ -116,6 +128,10 @@ header {
 
 .hero-content {
     max-width: 850px;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-width: 0;
     animation: aparecer 0.8s ease-out;
 }
 
@@ -123,6 +139,7 @@ header {
     font-size: clamp(48px, 8vw, 110px);
     line-height: 1.1;
     margin-bottom: 25px;
+    overflow-wrap: anywhere;
 }
 
 .hero p {
@@ -132,7 +149,49 @@ header {
     margin-bottom: 35px;
 }
 
-/* BOTÓN PRINCIPAL */
+/* ========================================
+   IMAGEN DINAMICA DE PORTADA
+======================================== */
+
+.hero.con-imagen {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.hero.con-imagen .hero-content {
+    max-width: 55%;
+}
+
+.hero.con-imagen h1 {
+    font-size: clamp(42px, 6.5vw, 100px);
+}
+
+.hero-imagen-container {
+    display: none;
+}
+
+.hero.con-imagen .hero-imagen-container {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero-imagen {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 700px;
+    object-fit: contain;
+    border-radius: 8px;
+    animation: aparecer 0.8s ease-out;
+}
+
+/* ========================================
+   BOTON PRINCIPAL
+======================================== */
 
 .btn-primary {
     display: inline-block;
@@ -182,25 +241,33 @@ main section:not(.hero) p {
     margin: 0 auto 40px;
 }
 
-/* TESTIMONIOS */
+/* ========================================
+   TESTIMONIOS
+======================================== */
 
 #testimonios {
     background: var(--gris-oscuro);
 }
 
-/* SERVICIOS */
+/* ========================================
+   SERVICIOS
+======================================== */
 
 #servicios {
     background: var(--negro);
 }
 
-/* PAGOS */
+/* ========================================
+   PAGOS
+======================================== */
 
 #pagos {
     background: var(--gris-oscuro);
 }
 
-/* CONTENEDORES DE TARJETAS */
+/* ========================================
+   CONTENEDORES DE TARJETAS
+======================================== */
 
 .testimonios-container,
 .servicios-container,
@@ -215,7 +282,7 @@ main section:not(.hero) p {
 }
 
 /* ========================================
-   PIE DE PÁGINA
+   PIE DE PAGINA
 ======================================== */
 
 footer {
@@ -272,6 +339,7 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
@@ -319,8 +387,36 @@ footer p {
         justify-content: center;
     }
 
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 65px);
+    }
+
     .hero p {
         font-size: 16px;
+    }
+
+    .hero.con-imagen {
+        flex-direction: column;
+        padding: 60px 6% 25px;
+        gap: 25px;
+    }
+
+    .hero.con-imagen .hero-content {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .hero.con-imagen h1 {
+        font-size: clamp(36px, 9vw, 65px);
+    }
+
+    .hero.con-imagen .hero-imagen-container {
+        width: 100%;
+    }
+
+    .hero-imagen {
+        max-width: 400px;
+        max-height: 500px;
     }
 
     main section:not(.hero) {
@@ -331,5 +427,10 @@ footer p {
     .servicios-container,
     .pagos-container {
         grid-template-columns: 1fr;
+    }
+
+    .btn-primary {
+        padding: 15px 22px;
+        font-size: 12px;
     }
 }
