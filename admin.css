@@ -1,0 +1,572 @@
+
+/* ========================================
+   TRAINIGROOS - PANEL ADMINISTRATIVO
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --fondo: #080808;
+    --panel: #151515;
+    --tarjeta: #1D1D1D;
+    --borde: #303030;
+    --cian: #00B5DC;
+    --blanco: #F5F5F5;
+    --gris: #AAAAAA;
+    --verde: #3ECF8E;
+    --rojo: #EF4444;
+}
+
+/* CONFIGURACION GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--blanco);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--cian);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   PANTALLA DE INICIO DE SESION
+======================================== */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(0,181,220,0.12),
+            transparent 50%
+        ),
+        #080808;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--panel);
+    padding: 40px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.login-logo {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    margin: 0 auto 30px;
+    background: var(--blanco);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.login-card h1 {
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.login-card > p {
+    color: var(--gris);
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    background: var(--tarjeta);
+    color: var(--blanco);
+    border: 1px solid var(--borde);
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 18px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--cian);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#login-button {
+    background: var(--cian);
+    color: var(--fondo);
+    font-weight: 800;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    margin-top: 10px;
+    transition: background 0.2s ease;
+}
+
+#login-button:hover:not(:disabled) {
+    background: var(--blanco);
+}
+
+#login-message {
+    min-height: 24px;
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    color: var(--gris);
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.back-link:hover {
+    color: var(--cian);
+}
+
+/* ========================================
+   ESTRUCTURA DEL PANEL
+======================================== */
+
+.admin-panel {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--borde);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 15px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.sidebar-brand img {
+    width: 200px;
+    max-width: 100%;
+    background: var(--blanco);
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.sidebar-brand span {
+    display: block;
+    color: var(--gris);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-nav button {
+    background: transparent;
+    color: var(--gris);
+    border: none;
+    text-align: left;
+    padding: 14px 17px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: all 0.2s ease;
+}
+
+.admin-nav button:hover {
+    color: var(--blanco);
+    background: var(--tarjeta);
+}
+
+.admin-nav button.active {
+    background: rgba(0,181,220,0.13);
+    color: var(--cian);
+    box-shadow: inset 3px 0 var(--cian);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-bottom a,
+.sidebar-bottom button {
+    padding: 13px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sidebar-bottom a {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+}
+
+#logout-button {
+    background: rgba(239,68,68,0.12);
+    color: var(--rojo);
+    border: 1px solid rgba(239,68,68,0.2);
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
+
+.admin-main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.admin-header h1 {
+    font-size: 30px;
+}
+
+#admin-email {
+    color: var(--gris);
+    font-size: 13px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.welcome-card {
+    background:
+        linear-gradient(
+            120deg,
+            var(--panel),
+            rgba(0,181,220,0.09)
+        );
+
+    padding: 30px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome-card h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* TARJETAS DEL DASHBOARD */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(210px, 1fr)
+    );
+    gap: 20px;
+}
+
+.dashboard-card {
+    padding: 25px;
+    border: 1px solid var(--borde);
+    background: var(--panel);
+    border-radius: 12px;
+}
+
+.dashboard-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+
+.dashboard-card span {
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--cian);
+}
+
+#estado-sitio {
+    font-size: 16px;
+}
+
+/* ========================================
+   FORMULARIOS ADMINISTRATIVOS
+======================================== */
+
+.form-card {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* BOTONES ADMINISTRATIVOS */
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: opacity 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--cian);
+    color: var(--fondo);
+    border: none;
+}
+
+.btn-secondary {
+    background: var(--tarjeta);
+    color: var(--blanco);
+    border: 1px solid var(--borde);
+}
+
+.btn-danger {
+    background: rgba(239,68,68,0.12);
+    color: var(--rojo);
+    border: 1px solid rgba(239,68,68,0.25);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-danger:hover {
+    opacity: 0.8;
+}
+
+/* TABLAS ADMINISTRATIVAS */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--borde);
+    font-size: 13px;
+}
+
+th {
+    background: var(--panel);
+    color: var(--gris);
+    font-weight: 600;
+}
+
+td {
+    background: var(--tarjeta);
+}
+
+/* MENSAJES */
+
+.message-success {
+    color: var(--verde);
+}
+
+.message-error {
+    color: var(--rojo);
+}
+
+/* IMAGENES */
+
+.image-preview {
+    max-width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   ADAPTACION A CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+
+    .admin-panel {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .sidebar-brand {
+        margin-bottom: 20px;
+    }
+
+    .admin-nav {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit, minmax(110px, 1fr)
+        );
+        gap: 8px;
+    }
+
+    .admin-nav button {
+        text-align: center;
+        font-size: 12px;
+        padding: 12px 8px;
+    }
+
+    .sidebar-bottom {
+        flex-direction: row;
+    }
+
+    .sidebar-bottom > * {
+        flex: 1;
+    }
+
+    .admin-main {
+        padding: 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 24px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .dashboard-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
