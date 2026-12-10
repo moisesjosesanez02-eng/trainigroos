@@ -1,9 +1,6 @@
 
-// ========================================
 // ======================================================
 // TRAINIGROOS - JAVASCRIPT PRINCIPAL
-// VERSION 3.0 - CONTACTO Y REDES
-// ========================================
 // VERSION 4.0 - TESTIMONIOS, ANTES/DESPUES Y VIDEOS
 // ======================================================
 
@@ -205,79 +202,54 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         whatsapp: `
             <path d="M20.5 3.5A11 11 0 0 0 3 16.3L1.5 22l5.8-1.5A11 11 0 0 0 20.5 3.5Z"
-                fill="none" stroke="currentColor"
-                stroke-width="1.8"/>
             fill="none" stroke="currentColor" stroke-width="1.8"/>
             <path d="M8 6.5c-.7 0-1.5.8-1.5 2.1 0 3.8 4.5 8.5 8.4 8.5 1.3 0 2.3-.8 2.3-1.7l-3-1.6-1.2 1.1c-1.9-.8-3.4-2.3-4.2-4.2l1-1.3-1.3-2.9Z"
-                fill="currentColor"/>
             fill="currentColor"/>
         `,
 
         instagram: `
             <rect x="3" y="3" width="18" height="18"
-                rx="5" fill="none"
-                stroke="currentColor" stroke-width="2"/>
             rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
             <circle cx="12" cy="12" r="4"
-                fill="none" stroke="currentColor"
-                stroke-width="2"/>
-            <circle cx="17.5" cy="6.5" r="1"
-                fill="currentColor"/>
             fill="none" stroke="currentColor" stroke-width="2"/>
             <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
         `,
 
         facebook: `
             <path d="M14 21v-8h3l.5-3H14V8c0-1 .3-2 2-2h2V3h-3c-3 0-5 2-5 5v2H7v3h3v8Z"
-                fill="currentColor"/>
             fill="currentColor"/>
         `,
 
         tiktok: `
             <path d="M14 3h3c0 3 2 5 5 5v3c-2 0-4-.8-5-2v7a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3Z"
-                fill="currentColor"/>
-        `,
-
-        youtube: `
-            <rect x="2" y="5" width="20" height="14"
-                rx="4" fill="none"
-                stroke="currentColor" stroke-width="2"/>
-            <path d="M10 8.5 16 12 10 15.5Z"
-                fill="currentColor"/>
             fill="currentColor"/>
         `,
 
         correo: `
             <rect x="2" y="4" width="20" height="16"
-                rx="3" fill="none"
-                stroke="currentColor" stroke-width="2"/>
             rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
             <path d="m3 6 9 7 9-7"
-                fill="none" stroke="currentColor"
-                stroke-width="2"/>
             fill="none" stroke="currentColor" stroke-width="2"/>
         `
     };
 
     const nombres = {
-
         whatsapp: "WhatsApp",
         instagram: "Instagram",
         facebook: "Facebook",
         tiktok: "TikTok",
-        youtube: "YouTube",
         correo: "Correo electrónico"
-
     };
 
     function crearIcono(tipo) {
-@@ -78,31 +249,29 @@ document.addEventListener("DOMContentLoaded", async () => {
+
+        const svg = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "svg"
         );
 
         svg.setAttribute("viewBox", "0 0 24 24");
-
         svg.setAttribute("class", "social-icon");
-
         svg.setAttribute("aria-hidden", "true");
 
         svg.innerHTML = iconos[tipo] || "";
@@ -285,14 +257,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         return svg;
     }
 
-    // ========================================
     // ==================================================
     // NAVEGACION
-    // ========================================
     // ==================================================
 
-    const navLinks =
-        document.querySelectorAll(".nav-links a");
     const navLinks = document.querySelectorAll(
         ".nav-links a"
     );
@@ -303,129 +271,95 @@ document.addEventListener("DOMContentLoaded", async () => {
             document.querySelectorAll("main section")
         ).filter(s => !s.hidden);
 
-        const header =
-            document.querySelector("header");
         const header = document.querySelector("header");
 
         const offset = header
             ? header.offsetHeight + 40
-@@ -116,7 +285,6 @@ document.addEventListener("DOMContentLoaded", async () => {
+            : 120;
+
+        let actual = "inicio";
+
+        sections.forEach(section => {
+
+            if (
                 window.scrollY >=
                 section.offsetTop - offset
             ) {
-
                 actual = section.id;
             }
         });
-@@ -129,7 +297,6 @@ document.addEventListener("DOMContentLoaded", async () => {
+
+        if (actual === "entrenador") {
+            actual = "inicio";
+        }
+
+        if (
             window.scrollY + window.innerHeight >=
             document.documentElement.scrollHeight - 5
         ) {
-
             actual = "contacto";
         }
 
-@@ -141,14 +308,8 @@ document.addEventListener("DOMContentLoaded", async () => {
+        navLinks.forEach(link => {
+
+            const activo =
+                link.getAttribute("href") === "#" + actual;
+
             link.classList.toggle("active", activo);
 
             if (activo) {
-
-                link.setAttribute(
-                    "aria-current",
-                    "location"
-                );
-
                 link.setAttribute("aria-current", "location");
             } else {
-
                 link.removeAttribute("aria-current");
             }
         });
-@@ -160,21 +321,9 @@ document.addEventListener("DOMContentLoaded", async () => {
+    }
+
+    window.addEventListener(
+        "scroll",
+        actualizarNavegacion,
         { passive: true }
     );
 
-    actualizarNavegacion();
-
-    // ========================================
-    // TEXTOS Y MARCA
-    // ========================================
-
-    function texto(id, valor) {
-
-        const e = $(id);
-
-        if (e) {
-
-            e.textContent = valor ?? "";
-        }
-    }
     // ==================================================
     // MARCA
     // ==================================================
 
     function actualizarMarca(nombre) {
 
-@@ -192,59 +341,37 @@ document.addEventListener("DOMContentLoaded", async () => {
+        const marca = nombre || "TRAINIGROOS";
+
+        texto("footer-marca", marca);
+
+        texto(
+            "copyright",
+            "© " + new Date().getFullYear() +
+            " " + marca +
+            ". Todos los derechos reservados."
+        );
+
         document.title =
             marca + " | Entrenamiento personalizado";
 
-        const logo =
-            document.querySelector(".logo img");
         const logo = document.querySelector(".logo img");
 
         if (logo) {
-
             logo.alt = marca;
         }
     }
 
     actualizarMarca("TRAINIGROOS");
 
-    // ========================================
-    // VALIDAR ENLACES
-    // ========================================
     // ==================================================
     // ENLACES DE CONTACTO
     // ==================================================
 
     function enlaceSeguro(valor, dominios) {
 
-        if (!valor) return null;
-
-        try {
-
-            const url = new URL(valor);
-
-            if (
-                url.protocol !== "https:" ||
-                url.username ||
-                url.password ||
-                url.port
-            ) {
-
-                return null;
-            }
-
-            const host =
-                url.hostname.toLowerCase();
         const url = urlSegura(valor);
 
-            if (
-                dominios &&
-                !dominios.some(d =>
-                    host === d ||
-                    host.endsWith("." + d)
-                )
-            ) {
-
-                return null;
-            }
-
-            return url.href;
         if (!url) return null;
 
-        } catch {
         const host = new URL(url).hostname.toLowerCase();
 
         if (
@@ -441,47 +375,52 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function enlaceWhatsApp(valor) {
-@@ -255,7 +382,6 @@ document.addEventListener("DOMContentLoaded", async () => {
+
+        if (!valor) return null;
+
+        const numero = String(valor)
             .replace(/[\s()+-]/g, "");
 
         if (!/^[1-9][0-9]{7,14}$/.test(numero)) {
-
             return null;
         }
 
-@@ -272,20 +398,14 @@ document.addEventListener("DOMContentLoaded", async () => {
+        return "https://wa.me/" + numero +
+            "?text=" + encodeURIComponent(
+                "Hola, quisiera conocer los servicios de TRAINIGROOS."
+            );
+    }
+
+    function enlaceCorreo(valor) {
+
+        if (!valor) return null;
+
         const email = String(valor).trim();
 
         if (
-            !/^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
-                .test(email)
             !/^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)
         ) {
-
             return null;
         }
 
         return "mailto:" + email;
     }
 
-    // ========================================
-    // CREAR BOTONES DE REDES
-    // ========================================
-
     function crearEnlace(tipo, url, conTexto = false) {
 
         const a = document.createElement("a");
-@@ -297,42 +417,30 @@ document.addEventListener("DOMContentLoaded", async () => {
+
+        a.href = url;
+
+        a.className =
+            (conTexto ? "contacto-link " : "social-link ") +
             tipo;
 
         a.setAttribute("aria-label", nombres[tipo]);
-
         a.title = nombres[tipo];
 
         if (tipo !== "correo") {
-
             a.target = "_blank";
-
             a.rel = "noopener noreferrer";
         }
 
@@ -489,10 +428,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (conTexto) {
 
-            const span =
-                document.createElement("span");
-
-            span.textContent = nombres[tipo];
             const span = elemento("span", nombres[tipo]);
 
             a.append(span);
@@ -501,165 +436,98 @@ document.addEventListener("DOMContentLoaded", async () => {
         return a;
     }
 
-    // ========================================
-    // SINCRONIZAR REDES SOCIALES
-    // ========================================
-
     function actualizarRedes(data) {
 
         const redes = {
 
-            whatsapp: enlaceWhatsApp(
-                data.whatsapp
-            ),
             whatsapp: enlaceWhatsApp(data.whatsapp),
 
             instagram: enlaceSeguro(
                 data.instagram,
-@@ -349,134 +457,111 @@ document.addEventListener("DOMContentLoaded", async () => {
+                ["instagram.com"]
+            ),
+
+            facebook: enlaceSeguro(
+                data.facebook,
+                ["facebook.com", "fb.com", "fb.me"]
+            ),
+
+            tiktok: enlaceSeguro(
+                data.tiktok,
                 ["tiktok.com"]
             ),
 
-            youtube: enlaceSeguro(
-                data.youtube,
-                ["youtube.com", "youtu.be"]
-            ),
-
-            correo: enlaceCorreo(
-                data.correo
-            )
             correo: enlaceCorreo(data.correo)
 
         };
 
-        const activas =
-            Object.entries(redes)
-                .filter(([, url]) => Boolean(url));
         const activas = Object.entries(redes)
             .filter(([, url]) => Boolean(url));
 
         const hero = $("hero-redes");
-
         const footer = $("footer-redes");
-
         const contacto = $("contacto-redes");
 
-        hero.replaceChildren();
-
-        footer.replaceChildren();
-
-        contacto.replaceChildren();
         if (hero) hero.replaceChildren();
         if (footer) footer.replaceChildren();
         if (contacto) contacto.replaceChildren();
 
         activas.forEach(([tipo, url]) => {
 
-            hero.append(
-                crearEnlace(tipo, url)
-            );
-
-            footer.append(
-                crearEnlace(tipo, url)
-            );
             if (hero) hero.append(crearEnlace(tipo, url));
             if (footer) footer.append(crearEnlace(tipo, url));
 
-            contacto.append(
-                crearEnlace(tipo, url, true)
-            );
             if (contacto) {
                 contacto.append(crearEnlace(tipo, url, true));
             }
         });
 
-        $("hero-social").hidden =
-            activas.length === 0;
-
-        $("contacto-vacio").hidden =
-            activas.length > 0;
-
-        // WHATSAPP FLOTANTE
-
-        const flotante =
-            $("whatsapp-flotante");
-
-        flotante.replaceChildren(
-            crearIcono("whatsapp")
-        );
-
-        flotante.hidden =
-            !redes.whatsapp;
         if ($("hero-social")) {
             $("hero-social").hidden = activas.length === 0;
         }
 
-        const botonContacto =
-            $("hero-contacto");
         if ($("contacto-vacio")) {
             $("contacto-vacio").hidden = activas.length > 0;
         }
 
-        if (redes.whatsapp) {
         const flotante = $("whatsapp-flotante");
 
-            flotante.href = redes.whatsapp;
         if (flotante) {
 
-            botonContacto.href = redes.whatsapp;
             if (redes.whatsapp) {
 
-            botonContacto.target = "_blank";
                 flotante.replaceChildren(
                     crearIcono("whatsapp")
                 );
 
-            botonContacto.rel = "noopener noreferrer";
                 flotante.href = redes.whatsapp;
                 flotante.hidden = false;
 
-            botonContacto.classList.add(
-                "es-whatsapp"
-            );
             } else {
 
-            botonContacto.replaceChildren(
-                crearIcono("whatsapp"),
-                document.createTextNode(" WHATSAPP")
-            );
                 flotante.hidden = true;
                 flotante.removeAttribute("href");
             }
         }
 
-        } else {
         const botonContacto = $("hero-contacto");
 
-            flotante.removeAttribute("href");
         if (botonContacto) {
 
-            botonContacto.href = "#contacto";
             if (redes.whatsapp) {
 
-            botonContacto.removeAttribute("target");
                 botonContacto.href = redes.whatsapp;
                 botonContacto.target = "_blank";
                 botonContacto.rel = "noopener noreferrer";
                 botonContacto.classList.add("es-whatsapp");
 
-            botonContacto.removeAttribute("rel");
                 botonContacto.replaceChildren(
                     crearIcono("whatsapp"),
                     document.createTextNode(" WHATSAPP")
                 );
 
-            botonContacto.classList.remove(
-                "es-whatsapp"
-            );
             } else {
 
-            botonContacto.textContent =
-                "CONTÁCTANOS";
                 botonContacto.href = "#contacto";
                 botonContacto.removeAttribute("target");
                 botonContacto.removeAttribute("rel");
@@ -669,9 +537,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    // ========================================
-    // FOTOGRAFIA DE PORTADA
-    // ========================================
     // ==================================================
     // PORTADA
     // ==================================================
@@ -679,10 +544,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     function actualizarPortada(valor) {
 
         const imagen = $("hero-imagen");
-
         const portada = $("inicio");
 
-        const url = enlaceSeguro(valor);
         if (!imagen || !portada) return;
 
         const url = urlSegura(valor);
@@ -690,9 +553,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!url) {
 
             imagen.hidden = true;
-
-            portada.classList.remove("con-imagen");
-
             imagen.removeAttribute("src");
             portada.classList.remove("con-imagen");
 
@@ -702,54 +562,38 @@ document.addEventListener("DOMContentLoaded", async () => {
         imagen.onload = () => {
 
             imagen.hidden = false;
-
             portada.classList.add("con-imagen");
 
             actualizarNavegacion();
-@@ -485,31 +570,17 @@ document.addEventListener("DOMContentLoaded", async () => {
+        };
+
         imagen.onerror = () => {
 
             imagen.hidden = true;
-
             portada.classList.remove("con-imagen");
 
-            console.error(
-                "No fue posible cargar la fotografía."
-            );
             console.error("No fue posible cargar la portada.");
         };
 
-        if (
-            imagen.getAttribute("src") === url &&
-            imagen.complete &&
-            imagen.naturalWidth > 0
-        ) {
-
-            imagen.onload();
-
-        } else {
-
-            imagen.src = url;
-        }
         imagen.src = url;
     }
 
-    // ========================================
-    // INFORMACION DEL ENTRENADOR
-    // ========================================
     // ==================================================
     // ENTRENADOR
     // ==================================================
 
     function actualizarEntrenador(data) {
 
-@@ -523,61 +594,600 @@ document.addEventListener("DOMContentLoaded", async () => {
+        texto(
+            "entrenador-nombre",
+            data.nombre_entrenador || "Tu entrenador"
+        );
+
+        texto(
+            "entrenador-biografia",
             data.biografia || ""
         );
 
-        $("entrenador").hidden =
-            !data.nombre_entrenador &&
-            !data.biografia;
         if ($("entrenador")) {
 
             $("entrenador").hidden =
@@ -778,22 +622,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         contenedor.append(img);
     }
 
-    // ========================================
-    // CARGAR DATOS DE SUPABASE
-    // ========================================
     function crearVideo(url) {
 
-    let solicitud = 0;
         const segura = urlSegura(url);
 
-    async function cargarContenido() {
         if (!segura) return null;
 
-        const actual = ++solicitud;
         const original = new URL(segura);
         let embed = null;
 
-        if (typeof supabaseClient === "undefined") {
         if (
             original.hostname === "youtu.be" ||
             original.hostname.endsWith("youtube.com")
@@ -1073,7 +910,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         } catch (error) {
 
             console.error(
-                "Supabase no está disponible."
                 "Error cargando testimonios:",
                 error.message
             );
@@ -1328,28 +1164,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         try {
 
-            const { data, error } =
-                await supabaseClient
-                    .from("configuracion")
-                    .select(`
-                        nombre_marca,
-                        eslogan,
-                        descripcion,
-                        texto_boton,
-                        portada_url,
-                        nombre_entrenador,
-                        biografia,
-                        whatsapp,
-                        instagram,
-                        facebook,
-                        tiktok,
-                        youtube,
-                        correo
-                    `)
-                    .eq("id", 1)
-                    .single();
-
-            if (actual !== solicitud) return;
             const { data, error } = await db
                 .from("configuracion")
                 .select(`
@@ -1374,37 +1188,54 @@ document.addEventListener("DOMContentLoaded", async () => {
             actualizarMarca(data.nombre_marca);
 
             if (data.eslogan) {
-
                 texto("hero-titulo", data.eslogan);
             }
 
-@@ -593,7 +1203,6 @@ document.addEventListener("DOMContentLoaded", async () => {
+            if (data.descripcion) {
+
+                texto(
+                    "hero-descripcion",
+                    data.descripcion
+                );
+
+                const meta = document.querySelector(
+                    'meta[name="description"]'
                 );
 
                 if (meta) {
-
                     meta.content = data.descripcion;
                 }
             }
-@@ -615,31 +1224,60 @@ document.addEventListener("DOMContentLoaded", async () => {
+
+            if (data.texto_boton) {
+
+                texto(
+                    "hero-boton",
+                    data.texto_boton
+                );
+            }
+
+            actualizarPortada(data.portada_url);
+
+            actualizarEntrenador(data);
+
+            actualizarRedes(data);
+
             actualizarNavegacion();
 
             console.log(
-                "TRAINIGROOS: contenido y redes actualizados."
                 "TRAINIGROOS: configuración cargada."
             );
 
         } catch (error) {
 
             console.error(
-                "Error al cargar TRAINIGROOS:",
                 "Error cargando configuración:",
                 error.message
             );
         }
     }
 
-    await cargarContenido();
     // ==================================================
     // EJECUTAR CARGA DE TODOS LOS MODULOS
     // ==================================================
@@ -1431,9 +1262,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         "visibilitychange",
         () => {
 
-            if (
-                document.visibilityState === "visible"
-            ) {
             if (document.visibilityState === "visible") {
 
                 cargarContenido();
