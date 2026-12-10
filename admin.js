@@ -1,7 +1,7 @@
 
 // ========================================
 // TRAINIGROOS - PANEL ADMINISTRATIVO
-// VERSION 3.1 - ADMINISTRADOR INTEGRAL
+// VERSION 3.2 - TESTIMONIOS CON ANTES Y DESPUES
 // ========================================
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -433,7 +433,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         ],
 
-        // TESTIMONIOS
+        // TESTIMONIOS: FOTOGRAFIAS ANTES Y DESPUES
 
         testimonios: [
 
@@ -458,8 +458,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             ),
 
             field(
-                'imagen_url',
-                'Fotografía autorizada',
+                'imagen_antes_url',
+                'Fotografía ANTES',
+                'image'
+            ),
+
+            field(
+                'imagen_despues_url',
+                'Fotografía DESPUÉS',
                 'image'
             ),
 
