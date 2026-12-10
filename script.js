@@ -391,7 +391,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             );
     }
 
-    // CORREO: ABRIR REDACCION EN GMAIL
+    // CORREO: GMAIL CON DESTINATARIO, ASUNTO Y MENSAJE
 
     function enlaceCorreo(valor) {
 
@@ -406,14 +406,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         const asunto = encodeURIComponent(
-            "Consulta desde TRAINIGROOS"
+            "Consulta sobre entrenamiento personalizado TRAINIGROOS"
         );
 
         const mensaje = encodeURIComponent(
             "Hola, quisiera recibir información sobre sus servicios de entrenamiento."
         );
 
-        return "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+        return "https://mail.google.com/mail/u/0/?view=cm&fs=1&to=" +
             encodeURIComponent(email) +
             "&su=" + asunto +
             "&body=" + mensaje;
@@ -432,6 +432,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         a.setAttribute("aria-label", nombres[tipo]);
         a.title = nombres[tipo];
 
+        // Gmail y las demás redes se abren en pestaña nueva.
         a.target = "_blank";
         a.rel = "noopener noreferrer";
 
