@@ -714,3 +714,50 @@ footer p {
         height: 54px;
     }
 }
+
+/* =========================================
+   TRAINIGROOS - FOTOGRAFIAS TESTIMONIALES
+   MOSTRAR IMAGEN COMPLETA
+========================================= */
+
+.testimonio-card img,
+.comparacion-imagenes img,
+.testimonio-foto {
+    width: 100%;
+    height: auto !important;
+    max-height: 520px;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+    background: #101010;
+    border-radius: 10px;
+}
+
+.comparacion-imagenes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.comparacion-imagenes figure {
+    min-width: 0;
+    margin: 0;
+}
+
+.comparacion-imagenes figcaption {
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    color: #00bce6;
+}
+
+@media (max-width: 600px) {
+    .comparacion-imagenes {
+        grid-template-columns: 1fr;
+    }
+
+    .comparacion-imagenes img {
+        max-height: 450px;
+    }
+}
