@@ -1,7 +1,7 @@
 
 // ======================================================
 // TRAINIGROOS - JAVASCRIPT PRINCIPAL
-// VERSION 4.0 - TESTIMONIOS, ANTES/DESPUES Y VIDEOS
+// VERSION 4.1 - TESTIMONIOS, ANTES/DESPUES, VIDEOS Y GMAIL
 // ======================================================
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -391,6 +391,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             );
     }
 
+    // CORREO: ABRIR REDACCION EN GMAIL
+
     function enlaceCorreo(valor) {
 
         if (!valor) return null;
@@ -403,7 +405,18 @@ document.addEventListener("DOMContentLoaded", async () => {
             return null;
         }
 
-        return "mailto:" + email;
+        const asunto = encodeURIComponent(
+            "Consulta desde TRAINIGROOS"
+        );
+
+        const mensaje = encodeURIComponent(
+            "Hola, quisiera recibir información sobre sus servicios de entrenamiento."
+        );
+
+        return "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+            encodeURIComponent(email) +
+            "&su=" + asunto +
+            "&body=" + mensaje;
     }
 
     function crearEnlace(tipo, url, conTexto = false) {
@@ -419,10 +432,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         a.setAttribute("aria-label", nombres[tipo]);
         a.title = nombres[tipo];
 
-        if (tipo !== "correo") {
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-        }
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
 
         a.append(crearIcono(tipo));
 
@@ -1277,7 +1288,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==================================================
 
     console.log(
-        "TRAINIGROOS VERSION 4.0 INICIADO CORRECTAMENTE."
+        "TRAINIGROOS VERSION 4.1 INICIADO CORRECTAMENTE."
     );
 
 });
