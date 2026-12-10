@@ -403,7 +403,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             return null;
         }
 
-        return "mailto:" + email;
+        return "https://mail.google.com/mail/?view=cm&fs=1&to=" +     encodeURIComponent(email) +     "&su=" +     encodeURIComponent("Consulta sobre entrenamiento personalizado TRAINIGROOS");
     }
 
     function crearEnlace(tipo, url, conTexto = false) {
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         a.setAttribute("aria-label", nombres[tipo]);
         a.title = nombres[tipo];
 
-        if (tipo !== "correo") {
+        return "https://mail.google.com/mail/?view=cm&fs=1&to=" +     encodeURIComponent(email) +     "&su=" +     encodeURIComponent("Consulta sobre entrenamiento personalizado TRAINIGROOS");
             a.target = "_blank";
             a.rel = "noopener noreferrer";
         }
